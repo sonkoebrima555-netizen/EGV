@@ -397,3 +397,401 @@ function previewDetails() {
 </body>
   </html>
       
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EGV - Create Your Videos</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: white;
+  line-height: 1.6;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  background: #111a30;
+  border-bottom: 1px solid #27334d;
+}
+
+.logo {
+  font-size: 29px;
+  font-weight: bold;
+  color: #55c8ff;
+  letter-spacing: 2px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+.hero {
+  padding: 75px 7%;
+  text-align: center;
+  background: linear-gradient(135deg, #172b50, #25154d);
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #55c8ff;
+}
+
+.hero p {
+  color: #c4cee0;
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 24px;
+  background: #168bdb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.btn.secondary {
+  background: transparent;
+  border: 1px solid #55c8ff;
+}
+
+section {
+  padding: 45px 7%;
+}
+
+.section-title {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #aab7cd;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #151f35;
+  border: 1px solid #293953;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.card h3 {
+  margin-bottom: 9px;
+  color: #75d3ff;
+}
+
+.card p {
+  color: #b8c4d8;
+  font-size: 14px;
+}
+
+.template-preview {
+  height: 115px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #1478a8, #623dba);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 23px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.premium {
+  border-color: #e5b84c;
+}
+
+.premium h3 {
+  color: #f4c75c;
+}
+
+.workspace {
+  background: #111a30;
+  border-radius: 14px;
+  padding: 22px;
+  border: 1px solid #293953;
+}
+
+.workspace input,
+.workspace textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  background: #0b1020;
+  color: white;
+  border: 1px solid #394968;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+video {
+  width: 100%;
+  max-height: 320px;
+  margin-top: 15px;
+  background: black;
+  border-radius: 10px;
+}
+
+#videoArea {
+  display: none;
+}
+
+.notice {
+  color: #aab7cd;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+footer {
+  padding: 30px 7%;
+  text-align: center;
+  background: #080d19;
+  color: #aab7cd;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 12px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  section {
+    padding: 35px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EGV</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#templates">Templates</a>
+    <a href="#editor">Editor</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>Create. Edit. <span>Inspire.</span></h1>
+  <p>
+    Welcome to EGV, your creative video world.
+    Create beautiful videos, explore templates
+    and bring your ideas to life.
+  </p>
+  <a href="#editor" class="btn">Start Creating</a>
+  <a href="#templates" class="btn secondary">Explore Templates</a>
+</div>
+
+<section id="templates">
+  <h2 class="section-title">Explore Templates</h2>
+  <p class="subtitle">
+    Choose a creative starting point for your videos.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="template-preview">STORY</div>
+      <h3>Story Template</h3>
+      <p>Create engaging storytelling videos.</p>
+      <button class="btn" onclick="chooseTemplate('Story')">
+        Select Free
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="template-preview">VLOG</div>
+      <h3>Vlog Template</h3>
+      <p>Share your daily life and experiences.</p>
+      <button class="btn" onclick="chooseTemplate('Vlog')">
+        Select Free
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="template-preview">BUSINESS</div>
+      <h3>Business Template</h3>
+      <p>Present your ideas professionally.</p>
+      <button class="btn" onclick="chooseTemplate('Business')">
+        Select Free
+      </button>
+    </div>
+
+    <div class="card premium">
+      <div class="template-preview">PREMIUM</div>
+      <h3>Premium Template</h3>
+      <p>Explore advanced creative designs.</p>
+      <button class="btn" onclick="chooseTemplate('Premium')">
+        Preview
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<section id="editor">
+  <h2 class="section-title">EGV Video Studio</h2>
+  <p class="subtitle">
+    Your creative editing workspace.
+  </p>
+
+  <div class="workspace">
+
+    <h3>1. Choose a video</h3>
+    <input type="file" id="videoInput" accept="video/*">
+
+    <div id="videoArea">
+      <video id="videoPlayer" controls></video>
+    </div>
+
+    <h3>2. Add your video title</h3>
+    <input
+      type="text"
+      id="videoTitle"
+      placeholder="Enter your video title"
+      oninput="updateTitle()"
+    >
+
+    <h3>3. Add a caption</h3>
+    <textarea
+      id="caption"
+      rows="3"
+      placeholder="Write your video caption here..."
+    ></textarea>
+
+    <h3>4. Selected template</h3>
+    <p id="selectedTemplate">No template selected yet.</p>
+
+    <p id="titlePreview" style="color:#55c8ff;font-size:22px;margin-top:15px;">
+      Your video title will appear here.
+    </p>
+
+    <button class="btn" onclick="previewDetails()">
+      Preview Details
+    </button>
+
+    <p class="notice">
+      EGV Version 1.0 is an early website prototype.
+      Video selection and preview work locally in your browser.
+      Full video rendering and AI editing will be developed later.
+    </p>
+
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Discover AI Features</h2>
+  <p class="subtitle">
+    Our future creative technology.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>AI Voice</h3>
+      <p>Explore future voice-over creation tools.</p>
+    </div>
+
+    <div class="card">
+      <h3>Smart Captions</h3>
+      <p>Plan automatic caption generation.</p>
+    </div>
+
+    <div class="card">
+      <h3>Creative Editing</h3>
+      <p>Discover new ways to improve your videos.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">EGV</div>
+  <p>Create your world. Tell your story.</p>
+  <p>Free videos may include an EGV watermark.
+  Premium videos are planned without a watermark.</p>
+  <p>© 2026 EGV. All rights reserved.</p>
+</footer>
+
+<script>
+function chooseTemplate(name) {
+  document.getElementById("selectedTemplate").textContent =
+    "Selected template: " + name;
+  document.getElementById("editor").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function updateTitle() {
+  const title = document.getElementById("videoTitle").value;
+  document.getElementById("titlePreview").textContent =
+    title || "Your video title will appear here.";
+}
+
+document.getElementById("videoInput").addEventListener("change", function(event) {
+  const file = event.target.files[0];
+
+  if (file) {
+    const video = document.getElementById("videoPlayer");
+    video.src = URL.createObjectURL(file);
+    document.getElementById("videoArea").style.display = "block";
+  }
+});
+
+function previewDetails() {
+  const title = document.getElementById("videoTitle").value;
+  const caption = document.getElementById("caption").value;
+
+  alert(
+    "EGV Video Preview\n\nTitle: " +
+    (title || "No title") +
+    "\n\nCaption: " +
+    (caption || "No caption")
+  );
+}
+</script>
+
+</body>
+  </html>
+      
